@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8182
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.boilerplantschedulingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8182")
+  (:iri-base "https://itonami.cloud/ns/boiler-plant-scheduling-coordination#")
+
+  (class :boiler-plant-scheduling-coordination/PressureLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:boiler-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :boiler-plant-scheduling-coordination/entryId)
+    (:required [:boiler-plant-scheduling-coordination/entryId :boiler-plant-scheduling-coordination/measuredPressureKpa :boiler-plant-scheduling-coordination/readingTimestamp :boiler-plant-scheduling-coordination/isWithinSafeRange :boiler-plant-scheduling-coordination/boilerUnitId :boiler-plant-scheduling-coordination/flagId])
+    (:invariant "measuredPressureKpa must be non-negative and readingTimestamp must precede the current time; isWithinSafeRange is computed by the governor,")
+    (:meaning "Evidence"))
+
+  (class :boiler-plant-scheduling-coordination/CrewShiftAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:boiler-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :boiler-plant-scheduling-coordination/assignmentId)
+    (:required [:boiler-plant-scheduling-coordination/assignmentId :boiler-plant-scheduling-coordination/crewMemberId :boiler-plant-scheduling-coordination/shiftStart :boiler-plant-scheduling-coordination/shiftEnd :boiler-plant-scheduling-coordination/isConfirmed])
+    (:invariant "shiftStart must be strictly before shiftEnd; no two assignments for the same crewMemberId may have overlapping shift windows.")
+    (:meaning "Coordination"))
+
+  (class :boiler-plant-scheduling-coordination/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:boiler-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :boiler-plant-scheduling-coordination/flagId)
+    (:required [:boiler-plant-scheduling-coordination/flagId :boiler-plant-scheduling-coordination/severityLevel :boiler-plant-scheduling-coordination/raisedAt :boiler-plant-scheduling-coordination/isResolved :boiler-plant-scheduling-coordination/concernDescription :boiler-plant-scheduling-coordination/policyId])
+    (:invariant "severityLevel must be in range 1-5; isResolved can only transition from false to true and only by governor-authorized action.")
+    (:meaning "Governance"))
+
+  (class :boiler-plant-scheduling-coordination/SparePartsOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:boiler-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :boiler-plant-scheduling-coordination/orderId)
+    (:required [:boiler-plant-scheduling-coordination/orderId :boiler-plant-scheduling-coordination/partName :boiler-plant-scheduling-coordination/quantity :boiler-plant-scheduling-coordination/orderedAt :boiler-plant-scheduling-coordination/isFulfilled])
+    (:invariant "quantity must be a positive integer; isFulfilled cannot be set to true without a corresponding fulfilled maintenance record.")
+    (:meaning "Logistics"))
+
+  (class :boiler-plant-scheduling-coordination/MaintenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:boiler-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :boiler-plant-scheduling-coordination/recordId)
+    (:required [:boiler-plant-scheduling-coordination/recordId :boiler-plant-scheduling-coordination/boilerUnitId :boiler-plant-scheduling-coordination/performedAt :boiler-plant-scheduling-coordination/isCompleted :boiler-plant-scheduling-coordination/workDescription :boiler-plant-scheduling-coordination/entryId :boiler-plant-scheduling-coordination/assignmentId :boiler-plant-scheduling-coordination/orderId])
+    (:invariant "maxPressureThresholdKpa must be positive; isActive can only be toggled by a governor-authorized actor, never by a coordination actor.")
+    (:meaning "Authority"))
+
+  (class :boiler-plant-scheduling-coordination/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:boiler-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :boiler-plant-scheduling-coordination/policyId)
+    (:required [:boiler-plant-scheduling-coordination/policyId :boiler-plant-scheduling-coordination/policyName :boiler-plant-scheduling-coordination/isActive :boiler-plant-scheduling-coordination/enactedAt :boiler-plant-scheduling-coordination/maxPressureThresholdKpa])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy document governing what the coordination actor is permitted to do and what it must escalate."))
+
+  (relation :boiler-plant-scheduling-coordination/pressureLogBelongsToBoilerUnit
+    (:from :boiler-plant-scheduling-coordination/PressureLogEntry)
+    (:to :boiler-plant-scheduling-coordination/MaintenanceRecord)
+    (:foreign-key :boiler-plant-scheduling-coordination/entryId))
+
+  (relation :boiler-plant-scheduling-coordination/crewShiftAssignedToBoilerUnit
+    (:from :boiler-plant-scheduling-coordination/CrewShiftAssignment)
+    (:to :boiler-plant-scheduling-coordination/MaintenanceRecord)
+    (:foreign-key :boiler-plant-scheduling-coordination/assignmentId))
+
+  (relation :boiler-plant-scheduling-coordination/safetyConcernFlaggedOnBoilerUnit
+    (:from :boiler-plant-scheduling-coordination/SafetyConcernFlag)
+    (:to :boiler-plant-scheduling-coordination/PressureLogEntry)
+    (:foreign-key :boiler-plant-scheduling-coordination/flagId))
+
+  (relation :boiler-plant-scheduling-coordination/sparePartsOrderLinkedToMaintenance
+    (:from :boiler-plant-scheduling-coordination/SparePartsOrder)
+    (:to :boiler-plant-scheduling-coordination/MaintenanceRecord)
+    (:foreign-key :boiler-plant-scheduling-coordination/orderId))
+
+  (relation :boiler-plant-scheduling-coordination/governorPolicyGovernsSafetyFlags
+    (:from :boiler-plant-scheduling-coordination/GovernorPolicy)
+    (:to :boiler-plant-scheduling-coordination/SafetyConcernFlag)
+    (:foreign-key :boiler-plant-scheduling-coordination/policyId))
+
+  (action :boiler-plant-scheduling-coordination/record-pressure-reading
+    (:target :boiler-plant-scheduling-coordination/PressureLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new pressure log entry from an operator or probe reading, validating against the governor policy threshold."))
+
+  (action :boiler-plant-scheduling-coordination/assign-crew-to-shift
+    (:target :boiler-plant-scheduling-coordination/CrewShiftAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a crew shift assignment, enforcing that no overlapping assignments exist for the same crew member."))
+
+  (action :boiler-plant-scheduling-coordination/raise-safety-concern
+    (:target :boiler-plant-scheduling-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new safety concern flag and triggers governor review if severity exceeds the policy threshold."))
+
+  (action :boiler-plant-scheduling-coordination/place-spare-parts-order
+    (:target :boiler-plant-scheduling-coordination/SparePartsOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new spare parts supply order linked to an open maintenance record."))
+
+  (action :boiler-plant-scheduling-coordination/resolve-safety-concern
+    (:target :boiler-plant-scheduling-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a safety concern flag as resolved after governor-approved remediation."))
+
+  (action :boiler-plant-scheduling-coordination/complete-maintenance-record
+    (:target :boiler-plant-scheduling-coordination/MaintenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a maintenance record as completed and closes any linked spare parts orders."))
+
+)

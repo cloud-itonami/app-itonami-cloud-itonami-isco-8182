@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-818-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8182",
+  "ontologySha256": "6d580a8f7f140c56f50f9f00f7d5c497b6f16e894f14d7e2d1f3233f2778b294",
+  "ontologyMetadataSha256": "8e6cc62444feb1111b376ab121240351d31abc182ba6e35e700249eff02ed4be",
+  "sdkTreeSha256": "a5212a62acde57e613c60bd96310604b5fe15d6c35fd865b00ce5225ab964b8f",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "340dde2a4ceea286b9744c9763f3998dc8f3adec652cbe557b62bcddfea19f9f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0ea258bb2ac5b3f6af5ad47edd222e6459f5d2f272e628318805a86b277bac11"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1aacdba8bb0723f11954fd688fb78ced0f815b54ec1f28b8f18ca493ad6bfd28"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToShift.ts",
+      "sha256": "e66496d0d72e964fa50535989d008c542cd3a57a69fe178dd6bbf3453e814d2d"
+    },
+    {
+      "path": "sdk/ontology/actions/completeMaintenanceRecord.ts",
+      "sha256": "3534412f535ba393202dfffca5786ab03ae2400f9e2d4bf1a606500c049d7ed1"
+    },
+    {
+      "path": "sdk/ontology/actions/placeSparePartsOrder.ts",
+      "sha256": "be8d71993ebe280a3a96e70c96ed5f9485aa7df4953ef950e1f945c876d20a43"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseSafetyConcern.ts",
+      "sha256": "717192d7d2a0359dfc948dc2d96e83cd5a15a4bef3eee0efa14d42163a2eced8"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPressureReading.ts",
+      "sha256": "e5a8db5504addf1109017265705aa3674c254e21d3184d191eaea7444538ec0b"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveSafetyConcern.ts",
+      "sha256": "bd678914991bb7bbb6b0e310c2a952b8e598cde56e27ebc91a3dc8316e786d21"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ada2e864deaab1d730f9c39b3682853d0092ba785302a88a39088c942f723e3b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dd7196d946fdd4a6cedc8abaaddf750bf7260d2387834ff237f091d4e0b9e1c5"
+    },
+    {
+      "path": "sdk/ontology/objects/CrewShiftAssignment.ts",
+      "sha256": "a0ce501d8c4bb9d024cac8234989f9d35052f6f68bc9d1aa2d3628d8d23dee0a"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "136cf597fcf789c6fce5faf34e0735c3abf7a212526f5a593c3f9b200559e51a"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceRecord.ts",
+      "sha256": "9b026ddc8cdd878a8f3991b000056c44a1d482849baaa1c0abf66be124495904"
+    },
+    {
+      "path": "sdk/ontology/objects/PressureLogEntry.ts",
+      "sha256": "3cae66ad618dd4e94156a5678e4c729df7b6976ee149bcacd9b4d4fc99702a43"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcernFlag.ts",
+      "sha256": "d7e244e65fc11008dfc5c5eb7dca5cb104ffb5bc286d79ec5bac9021c804e214"
+    },
+    {
+      "path": "sdk/ontology/objects/SparePartsOrder.ts",
+      "sha256": "75b11ac0dfdd4ff706aa63d69d7bb5b4c13648382ab53da221fa5f979ac5d6a7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
