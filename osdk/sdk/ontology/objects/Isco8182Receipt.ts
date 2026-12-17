@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaintenanceRecord } from './MaintenanceRecord.js';
+import type { Isco8182SchemeEntry } from './Isco8182SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SparePartsOrder {
+export namespace Isco8182Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFulfilled'
-    | 'orderedAt'
-    | 'orderId'
-    | 'partName'
-    | 'quantity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly relatedRecords: MaintenanceRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8182SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +70,39 @@ export namespace SparePartsOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsFulfilled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFulfilled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly orderedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartName'
+     *   display name: 'RootCid'
      */
-    readonly partName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'SchemeEntryId'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace SparePartsOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SparePartsOrder, SparePartsOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8182Receipt, Isco8182Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SparePartsOrder.Props = keyof SparePartsOrder.Props,
-  > = $Osdk.Instance<SparePartsOrder, OPTIONS, K>;
+    K extends keyof Isco8182Receipt.Props = keyof Isco8182Receipt.Props,
+  > = $Osdk.Instance<Isco8182Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SparePartsOrder.Props = keyof SparePartsOrder.Props,
+    K extends keyof Isco8182Receipt.Props = keyof Isco8182Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SparePartsOrder extends $ObjectTypeDefinition {
+export interface Isco8182Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SparePartsOrder';
-  primaryKeyApiName: 'orderId';
+  apiName: 'Isco8182Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SparePartsOrder.ObjectSet;
-    props: SparePartsOrder.Props;
-    linksType: SparePartsOrder.Links;
-    strictProps: SparePartsOrder.StrictProps;
-    requiredProps: 'orderId';
-    apiName: 'SparePartsOrder';
-    description: 'A supply-order record for spare parts needed for boiler-plant maintenance.';
-    displayName: 'Spare Parts Order';
+    objectSet: Isco8182Receipt.ObjectSet;
+    props: Isco8182Receipt.Props;
+    linksType: Isco8182Receipt.Links;
+    strictProps: Isco8182Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8182Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8182.';
+    displayName: 'ISCO-8182 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface SparePartsOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedRecords: $ObjectMetadata.Link<MaintenanceRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8182SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'orderId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +205,39 @@ export interface SparePartsOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFulfilled'
+       *   display name: 'OntologyVerificationState'
        */
-      isFulfilled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderedAt'
+       *   display name: 'ReceiptId'
        */
-      orderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartName'
+       *   display name: 'RootCid'
        */
-      partName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'SchemeEntryId'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface SparePartsOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SparePartsOrder';
+    rid: 'ri.Isco8182Receipt';
     status: 'ACTIVE';
-    titleProperty: 'orderId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SparePartsOrder = {
+export const Isco8182Receipt = {
   type: 'object',
-  apiName: 'SparePartsOrder',
+  apiName: 'Isco8182Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'orderId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SparePartsOrder',
+    rid: 'ri.Isco8182Receipt',
   },
-} satisfies SparePartsOrder & { internalDoNotUseMetadata: { rid: string } } as SparePartsOrder;
+} satisfies Isco8182Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8182Receipt;
